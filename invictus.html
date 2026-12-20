@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invictus Toronto — Joanne &amp; Tristan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="linkbtn" href="index.html">&larr; Square</a>
+  <div>
+    <div class="room-title">Invictus · Toronto</div>
+    <div class="room-sub">Watching from afar</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="linkbtn" id="summary-btn">All the details</button>
+</header>
+
+<main class="stage">
+  <canvas id="scene" tabindex="0" aria-label="Inside Invictus in Toronto. Walk to the big screen to find the livestream."></canvas>
+  <div class="hotspots"></div>
+  <div class="hint" id="hint">Walk to the big screen · E to interact</div>
+</main>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="fade"></div>
+
+<noscript>
+  <div class="fallback">
+    <h2>Watching from Toronto</h2>
+    <p>We're livestreaming the ceremony on
+       <a href="https://twitch.tv/REPLACE_CHANNEL">Twitch</a> — no account needed.</p>
+  </div>
+</noscript>
+
+<script src="engine.js"></script>
+<script>
+Room({
+  id: 'invictus',
+  background: 'assets/invictus/background.png',
+  foreground: 'assets/invictus/foreground.png',
+  ground: { x0: 30, y0: 202, x1: 482, y1: 274 },
+  spawn: { x: 440, y: 248 },
+  objects: [
+    {
+      id: 'bigscreen',
+      label: 'The big screen',
+      hotspot: { x: 162, y: 56, w: 180, h: 108 },
+      stand:   { x: 250, y: 214 },
+      action: {
+        type: 'panel',
+        title: "We're livestreaming the ceremony",
+        html:
+          '<p>Tune in on Twitch — no account needed to watch. The stream stays up '
+          + 'as a VOD afterwards, so you can catch it any time.</p>'
+          + '<div class="btns">'
+          + '<a class="btn twitch" href="' + WEDDING.twitch + '" target="_blank" rel="noopener">Watch on Twitch</a>'
+          + '</div>'
+          + '<p class="muted" style="margin-top:14px">Ceremony starts at '
+          + WEDDING.time + ' Pacific on ' + WEDDING.dateLong + '.</p>'
+      }
+    },
+    {
+      /* TODO: fill in the real watch-party time and address once it's settled. */
+      id: 'chalkboard',
+      label: 'The chalkboard',
+      hotspot: { x: 60, y: 96, w: 70, h: 62 },
+      stand:   { x: 94, y: 216 },
+      action: {
+        type: 'panel',
+        title: 'The Toronto watch party',
+        html:
+          '<p>Our Toronto crew is watching together at Invictus. '
+          + 'Pull up a stool.</p>'
+          + '<p class="muted" style="margin-top:12px">11:00 AM in San Francisco is '
+          + '<strong>2:00 PM in Toronto</strong>.</p>'
+          + '<p class="muted" style="margin-top:12px">Exact time and address to come — '
+          + 'we\'ll update this board.</p>'
+      }
+    },
+    {
+      id: 'jukebox',
+      label: 'The jukebox',
+      hotspot: { x: 372, y: 128, w: 44, h: 60 },
+      stand:   { x: 394, y: 218 },
+      action: {
+        type: 'panel',
+        title: 'The jukebox',
+        html:
+          '<p>Every good watch party needs a soundtrack.</p>'
+          + '<p class="muted" style="margin-top:12px">Got a song that should be on it? '
+          + 'Tell us and we\'ll add it.</p>'
+      }
+    },
+    {
+      id: 'exit',
+      label: 'Back to the square',
+      hotspot: { x: 452, y: 150, w: 30, h: 48 },
+      stand:   { x: 462, y: 234 },
+      action:  { type: 'link', href: 'index.html' }
+    }
+  ]
+});
+</script>
+</body>
+</html>

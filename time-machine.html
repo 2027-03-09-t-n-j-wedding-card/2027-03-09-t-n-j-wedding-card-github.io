@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Time Machine — Joanne &amp; Tristan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="linkbtn" href="index.html">&larr; Square</a>
+  <div>
+    <div class="room-title">The Time Machine</div>
+    <div class="room-sub">Then and now</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="linkbtn" id="summary-btn">All the details</button>
+</header>
+
+<main class="stage">
+  <canvas id="scene" tabindex="0" aria-label="Inside the time machine. Walk to the portal to watch our video."></canvas>
+  <div class="hotspots"></div>
+  <div class="hint" id="hint">Walk into the portal · E to play our video</div>
+</main>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="fade"></div>
+
+<noscript>
+  <div class="fallback">
+    <h2>A little bit of us, then and now</h2>
+    <p><a href="https://www.youtube.com/watch?v=1ZRb1we80kM">Watch our video on YouTube</a>.</p>
+  </div>
+</noscript>
+
+<script src="engine.js"></script>
+<script>
+Room({
+  id: 'time-machine',
+  background: 'assets/time-machine/background.png',
+  foreground: 'assets/time-machine/foreground.png',
+  ground: { x0: 30, y0: 200, x1: 482, y1: 274 },
+  spawn: { x: 80, y: 246 },
+  objects: [
+    {
+      id: 'portal',
+      label: 'The portal',
+      hotspot: { x: 196, y: 58, w: 120, h: 140 },
+      stand:   { x: 256, y: 216 },
+      action: {
+        type: 'panel',
+        wide: true,
+        title: 'A little bit of us, then and now',
+        html:
+          '<div class="frame"><iframe data-lazy="https://www.youtube.com/embed/'
+          + WEDDING.videoId + '?autoplay=1&amp;rel=0" title="A little bit of us, then and now" '
+          + 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; '
+          + 'picture-in-picture; web-share" allowfullscreen></iframe></div>'
+      }
+    },
+    {
+      /* TODO: drop real photos in assets/time-machine/ and list them here. */
+      id: 'photos',
+      label: 'Old photographs',
+      hotspot: { x: 70, y: 100, w: 76, h: 60 },
+      stand:   { x: 106, y: 214 },
+      action: {
+        type: 'panel',
+        title: 'Old photographs',
+        html:
+          '<p>A wall of us, from before we knew where any of this was going.</p>'
+          + '<p class="muted" style="margin-top:12px">Photos coming soon.</p>'
+      }
+    },
+    {
+      id: 'dial',
+      label: 'The dial',
+      hotspot: { x: 376, y: 134, w: 52, h: 50 },
+      stand:   { x: 400, y: 216 },
+      action: {
+        type: 'panel',
+        title: 'The dial',
+        html:
+          '<p>Set to <strong>9 March 2027, 11:00 AM</strong>.</p>'
+          + '<p class="muted" style="margin-top:12px">That\'s the one date we\'d rather '
+          + 'not travel away from.</p>'
+          + '<div class="btns">'
+          + '<a class="btn" href="' + WEDDING.calendarUrl + '" target="_blank" rel="noopener">Add to calendar</a>'
+          + '</div>'
+      }
+    },
+    {
+      id: 'exit',
+      label: 'Back to the square',
+      hotspot: { x: 26, y: 150, w: 30, h: 48 },
+      stand:   { x: 44, y: 232 },
+      action:  { type: 'link', href: 'index.html' }
+    }
+  ]
+});
+</script>
+</body>
+</html>

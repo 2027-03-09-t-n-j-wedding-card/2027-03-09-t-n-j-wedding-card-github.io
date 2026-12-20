@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Hall — Joanne &amp; Tristan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="linkbtn" href="index.html">&larr; Square</a>
+  <div>
+    <div class="room-title">San Francisco City Hall</div>
+    <div class="room-sub">Where it happens</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="linkbtn" id="summary-btn">All the details</button>
+</header>
+
+<main class="stage">
+  <canvas id="scene" tabindex="0" aria-label="Inside City Hall. Walk to the billboard for the wedding details."></canvas>
+  <div class="hotspots"></div>
+  <div class="hint" id="hint">Walk to the billboard · E to read it</div>
+</main>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="fade"></div>
+
+<noscript>
+  <div class="fallback">
+    <h2>The details</h2>
+    <p><strong>Tuesday, March 9, 2027 at 11:00 AM</strong><br>
+       San Francisco City Hall, 1 Dr Carlton B Goodlett Pl, San Francisco, CA</p>
+  </div>
+</noscript>
+
+<script src="engine.js"></script>
+<script>
+Room({
+  id: 'city-hall',
+  background: 'assets/city-hall/background.png',
+  foreground: 'assets/city-hall/foreground.png',
+  ground: { x0: 30, y0: 200, x1: 482, y1: 274 },
+  spawn: { x: 76, y: 244 },
+  objects: [
+    {
+      id: 'billboard',
+      label: 'The billboard',
+      hotspot: { x: 168, y: 62, w: 168, h: 104 },
+      stand:   { x: 252, y: 212 },
+      action: {
+        type: 'panel',
+        title: 'Join us in person',
+        html:
+          '<div class="row"><div class="big">' + WEDDING.dateLong + '</div>'
+          + '<div class="muted">Ceremony begins at ' + WEDDING.time + '</div></div>'
+          + '<div class="row"><div class="big">' + WEDDING.venue + '</div>'
+          + '<div class="muted">' + WEDDING.address + '</div></div>'
+          + '<div class="btns">'
+          + '<a class="btn" href="' + WEDDING.calendarUrl + '" target="_blank" rel="noopener">Add to calendar</a>'
+          + '<a class="btn" href="' + WEDDING.mapUrl + '" target="_blank" rel="noopener">View map</a>'
+          + '</div>'
+      }
+    },
+    {
+      /* TODO: swap in your own arrival notes — parking, which entrance, what time to turn up. */
+      id: 'noticeboard',
+      label: 'Getting there',
+      hotspot: { x: 62, y: 104, w: 62, h: 70 },
+      stand:   { x: 94, y: 216 },
+      action: {
+        type: 'panel',
+        title: 'Getting there',
+        html:
+          '<p>City Hall sits on Civic Center Plaza. The nearest BART and Muni Metro '
+          + 'stop is <strong>Civic Center / UN Plaza</strong>, a few minutes\' walk away.</p>'
+          + '<p class="muted" style="margin-top:12px">Give yourself extra time for the '
+          + 'security line at the entrance.</p>'
+          + '<div class="btns">'
+          + '<a class="btn" href="' + WEDDING.mapUrl + '" target="_blank" rel="noopener">Open in maps</a>'
+          + '</div>'
+      }
+    },
+    {
+      id: 'plaque',
+      label: 'A small plaque',
+      hotspot: { x: 366, y: 132, w: 56, h: 40 },
+      stand:   { x: 394, y: 214 },
+      action: {
+        type: 'panel',
+        title: 'Together with our families',
+        html:
+          '<p>Under the dome, on a Tuesday morning in March, '
+          + '<strong>' + WEDDING.couple + '</strong> are getting married.</p>'
+          + '<p class="muted" style="margin-top:12px">Thank you for coming — '
+          + 'in person, or from the other side of a screen.</p>'
+      }
+    },
+    {
+      id: 'exit',
+      label: 'Back to the square',
+      hotspot: { x: 26, y: 150, w: 30, h: 48 },
+      stand:   { x: 44, y: 232 },
+      action:  { type: 'link', href: 'index.html' }
+    }
+  ]
+});
+</script>
+</body>
+</html>
