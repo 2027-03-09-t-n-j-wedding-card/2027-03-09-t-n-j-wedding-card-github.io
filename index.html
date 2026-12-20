@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joanne &amp; Tristan — We're Getting Married</title>
+<style>
+  :root {
+    --cream: #faf6f0;
+    --ink: #2b2420;
+    --accent: #a8763e;
+    --line: #e4dccf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* Hero */
+  .hero { text-align: center; margin-bottom: 40px; }
+  .eyebrow {
+    font-family: Helvetica, Arial, sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .names {
+    font-size: 40px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .names .amp { color: var(--accent); font-style: italic; margin: 0 10px; }
+  .tagline { font-size: 15px; color: #6b6258; font-style: italic; }
+
+  /* Video / GIF slideshow */
+  .video-block {
+    margin: 32px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .video-block img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: linear-gradient(135deg, #e8ddc9, #d8c9a8);
+  }
+  .video-placeholder {
+    aspect-ratio: 16/9;
+    width: 100%;
+    background: linear-gradient(135deg, #e8ddc9, #d8c9a8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #6b5a3a;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+  .video-placeholder strong { display: block; font-size: 15px; margin-bottom: 6px; }
+  .video-caption {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: #8a8072;
+    text-align: center;
+    padding: 10px 8px;
+  }
+
+  /* Section divider */
+  .divider { text-align: center; color: var(--accent); margin: 40px 0; font-size: 14px; }
+
+  /* Details card */
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+  }
+  .card h2 {
+    font-family: Helvetica, Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .detail-row { display: flex; gap: 14px; margin-bottom: 14px; }
+  .detail-row:last-child { margin-bottom: 0; }
+  .detail-icon { font-size: 18px; width: 24px; flex-shrink: 0; text-align: center; }
+  .detail-text strong { display: block; font-size: 16px; }
+  .detail-text span { font-size: 14px; color: #6b6258; }
+
+  .btn-row { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn:hover { background: var(--accent); color: #fff; }
+  .btn.filled { background: var(--accent); color: #fff; }
+  .btn.filled:hover { opacity: 0.85; }
+
+  /* Twitch card distinct styling */
+  .card.remote {
+    background: #1b1230;
+    border-color: #2f1f52;
+    color: #f1ecff;
+  }
+  .card.remote h2 { color: #c9a8ff; }
+  .card.remote .detail-text span { color: #b7a9d9; }
+  .card.remote .btn { border-color: #9146FF; color: #d9c7ff; }
+  .card.remote .btn.filled { background: #9146FF; color: #fff; border-color: #9146FF; }
+  .card.remote .note { font-size: 12.5px; color: #b7a9d9; margin-top: 14px; font-style: italic; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: #a39a8c;
+    margin-top: 48px;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Together with our families</div>
+    <div class="names">Joanne<span class="amp">&amp;</span>Tristan</div>
+    <div class="tagline">invite you to celebrate their wedding</div>
+  </div>
+
+  <!-- VIDEO MONTAGE: auto-playing GIF slideshow mixing childhood home videos + recent footage -->
+  <!-- REPLACE assets/montage.gif with your exported GIF (slides of old home-video stills/clips + new footage). -->
+  <!-- GIFs autoplay + loop natively in every browser/email client — no JS or controls needed. -->
+  <div class="video-block">
+    <img src="assets/montage.gif" alt="A slideshow of us, then and now" onerror="this.outerHTML='<div class=&quot;video-placeholder&quot;><strong>🎞 Then &amp; Now</strong>Auto-playing GIF slideshow goes here<br><br>[REPLACE: export as assets/montage.gif — mix of childhood home video stills/clips + recent footage]</div>'">
+  </div>
+  <div class="video-caption">A little bit of us, then and now.</div>
+
+  <div class="divider">⸻</div>
+
+  <!-- IN-PERSON DETAILS -->
+  <div class="card">
+    <h2>Join Us In Person</h2>
+    <div class="detail-row">
+      <div class="detail-icon">📅</div>
+      <div class="detail-text">
+        <strong>Tuesday, March 9, 2027</strong>
+        <span>Ceremony begins at 11:00 AM</span>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">📍</div>
+      <div class="detail-text">
+        <strong>San Francisco City Hall</strong>
+        <span>1 Dr Carlton B Goodlett Pl, San Francisco, CA</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn filled" href="#" id="calendar-link">Add to Calendar</a>
+      <a class="btn" href="https://maps.google.com/?q=San+Francisco+City+Hall" target="_blank" rel="noopener">View Map</a>
+    </div>
+  </div>
+
+  <!-- REMOTE / TWITCH DETAILS -->
+  <div class="card remote">
+    <h2>Watching From Afar?</h2>
+    <div class="detail-row">
+      <div class="detail-icon">🎥</div>
+      <div class="detail-text">
+        <strong>We're livestreaming the ceremony</strong>
+        <span>Tune in on Twitch — no account needed to watch</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn filled" href="https://twitch.tv/REPLACE_CHANNEL" target="_blank" rel="noopener">Watch on Twitch</a>
+    </div>
+    <div class="note">Can't make it live? The stream will stay up as a VOD on our channel afterward — watch anytime.</div>
+  </div>
+
+  <footer>
+    With love, Joanne &amp; Tristan · [Your wedding hashtag, optional]
+  </footer>
+
+</div>
+
+<script>
+  // Generates a Google Calendar link from placeholder date/time.
+  // REPLACE the values below once date/time/location are finalized.
+  (function () {
+    var eventTitle = "Joanne & Tristan's Wedding";
+    var startISO = "20270309T110000"; // YYYYMMDDTHHMMSS, local time
+    var endISO   = "20270309T130000"; // assumes a 2-hour ceremony — adjust if needed
+    var location = "San Francisco City Hall, 1 Dr Carlton B Goodlett Pl, San Francisco, CA";
+    var details = "We'd love for you to join us. See you there!";
+
+    var url = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      + "&text=" + encodeURIComponent(eventTitle)
+      + "&dates=" + startISO + "/" + endISO
+      + "&location=" + encodeURIComponent(location)
+      + "&details=" + encodeURIComponent(details);
+
+    document.getElementById("calendar-link").href = url;
+  })();
+</script>
+</body>
+</html>
