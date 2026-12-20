@@ -45,28 +45,15 @@
     overflow: hidden;
     border: 1px solid var(--line);
   }
-  .video-block img {
+  .video-block img,
+  .video-block iframe {
     display: block;
     width: 100%;
     aspect-ratio: 16/9;
     object-fit: cover;
+    border: 0;
     background: linear-gradient(135deg, #e8ddc9, #d8c9a8);
   }
-  .video-placeholder {
-    aspect-ratio: 16/9;
-    width: 100%;
-    background: linear-gradient(135deg, #e8ddc9, #d8c9a8);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #6b5a3a;
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 13px;
-    text-align: center;
-    padding: 20px;
-  }
-  .video-placeholder strong { display: block; font-size: 15px; margin-bottom: 6px; }
   .video-caption {
     font-family: Helvetica, Arial, sans-serif;
     font-size: 12px;
@@ -145,11 +132,9 @@
     <div class="tagline">invite you to celebrate their wedding</div>
   </div>
 
-  <!-- VIDEO MONTAGE: auto-playing GIF slideshow mixing childhood home videos + recent footage -->
-  <!-- REPLACE assets/montage.gif with your exported GIF (slides of old home-video stills/clips + new footage). -->
-  <!-- GIFs autoplay + loop natively in every browser/email client — no JS or controls needed. -->
+  <!-- VIDEO MONTAGE: embedded YouTube video -->
   <div class="video-block">
-    <img src="assets/montage.gif" alt="A slideshow of us, then and now" onerror="this.outerHTML='<div class=&quot;video-placeholder&quot;><strong>🎞 Then &amp; Now</strong>Auto-playing GIF slideshow goes here<br><br>[REPLACE: export as assets/montage.gif — mix of childhood home video stills/clips + recent footage]</div>'">
+    <iframe src="https://www.youtube.com/embed/1ZRb1we80kM" title="A little bit of us, then and now" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
   <div class="video-caption">A little bit of us, then and now.</div>
 

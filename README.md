@@ -6,5 +6,4 @@ A single-file HTML wedding invite/save-the-date.
 
 ## Files
 
-- `index.html` — the card itself
-- `assets/montage.gif` — "then and now" slideshow GIF (see `assets/README.md`)
+- `index.html` — the card itself (embeds a YouTube video montage)
